@@ -1,0 +1,568 @@
+{
+  "eda": {
+    "train_shape": [
+      10000,
+      14
+    ],
+    "test_shape": [
+      4000,
+      13
+    ],
+    "class_balance": {
+      "pass_count": 5089,
+      "pass_pct": 50.89,
+      "defect_count": 4911,
+      "defect_pct": 49.11
+    },
+    "missing_features": [
+      {
+        "feature": "temperatura_c",
+        "label": "Process Temperature",
+        "train_missing": 64,
+        "train_pct": 0.64,
+        "test_missing": 29,
+        "test_pct": 0.73
+      },
+      {
+        "feature": "presiune_kpa",
+        "label": "Chamber Pressure",
+        "train_missing": 98,
+        "train_pct": 0.98,
+        "test_missing": 24,
+        "test_pct": 0.6
+      },
+      {
+        "feature": "vibratii_mm_s",
+        "label": "Spindle Vibration",
+        "train_missing": 75,
+        "train_pct": 0.75,
+        "test_missing": 35,
+        "test_pct": 0.88
+      },
+      {
+        "feature": "umiditate_pct",
+        "label": "Relative Humidity",
+        "train_missing": 93,
+        "train_pct": 0.93,
+        "test_missing": 35,
+        "test_pct": 0.88
+      },
+      {
+        "feature": "material",
+        "label": "Material Grade",
+        "train_missing": 79,
+        "train_pct": 0.79,
+        "test_missing": 33,
+        "test_pct": 0.83
+      }
+    ],
+    "numeric_stats": [
+      {
+        "feature": "temperatura_c",
+        "label": "Process Temperature",
+        "unit": "\u00b0C",
+        "min": 135.9331,
+        "mean": 179.6784,
+        "median": 179.4789,
+        "max": 230.4607,
+        "std": 12.1399,
+        "skew": 0.0375,
+        "linear_corr": 0.001,
+        "quadratic_z2_corr": 0.0208
+      },
+      {
+        "feature": "presiune_kpa",
+        "label": "Chamber Pressure",
+        "unit": "kPa",
+        "min": 1369.8646,
+        "mean": 3996.4725,
+        "median": 3998.3549,
+        "max": 6437.6545,
+        "std": 650.0902,
+        "skew": 0.0236,
+        "linear_corr": -0.0248,
+        "quadratic_z2_corr": 0.0042
+      },
+      {
+        "feature": "vibratii_mm_s",
+        "label": "Spindle Vibration",
+        "unit": "mm/s",
+        "min": 0.1183,
+        "mean": 1.2425,
+        "median": 1.0043,
+        "max": 14.2479,
+        "std": 0.8961,
+        "skew": 2.6079,
+        "linear_corr": 0.2503,
+        "quadratic_z2_corr": 0.0028
+      },
+      {
+        "feature": "viteza_rpm",
+        "label": "Spindle Speed",
+        "unit": "RPM",
+        "min": 677.2608,
+        "mean": 1499.4482,
+        "median": 1501.8232,
+        "max": 2292.7382,
+        "std": 223.7434,
+        "skew": 0.0013,
+        "linear_corr": 0.3532,
+        "quadratic_z2_corr": 0.019
+      },
+      {
+        "feature": "umiditate_pct",
+        "label": "Relative Humidity",
+        "unit": "%",
+        "min": 18.8544,
+        "mean": 50.018,
+        "median": 50.0045,
+        "max": 84.3157,
+        "std": 9.0417,
+        "skew": -0.0348,
+        "linear_corr": -0.0006,
+        "quadratic_z2_corr": 0.291
+      },
+      {
+        "feature": "durata_ciclu_s",
+        "label": "Cycle Duration",
+        "unit": "s",
+        "min": 37.1428,
+        "mean": 75.0368,
+        "median": 74.9492,
+        "max": 116.5176,
+        "std": 9.97,
+        "skew": 0.006,
+        "linear_corr": 0.2,
+        "quadratic_z2_corr": 0.0055
+      },
+      {
+        "feature": "curent_motor_a",
+        "label": "Motor Current",
+        "unit": "A",
+        "min": 10.2269,
+        "mean": 18.0299,
+        "median": 17.9889,
+        "max": 27.2587,
+        "std": 2.0083,
+        "skew": 0.0495,
+        "linear_corr": -0.0098,
+        "quadratic_z2_corr": 0.0094
+      },
+      {
+        "feature": "uzura_scula_um",
+        "label": "Tool Wear",
+        "unit": "um",
+        "min": 3.0768,
+        "mean": 22.7416,
+        "median": 20.1926,
+        "max": 180.0615,
+        "std": 12.0723,
+        "skew": 1.8347,
+        "linear_corr": -0.0169,
+        "quadratic_z2_corr": -0.0123
+      },
+      {
+        "feature": "temperatura_ambientala_c",
+        "label": "Ambient Temperature",
+        "unit": "\u00b0C",
+        "min": 11.0304,
+        "mean": 23.0314,
+        "median": 23.0153,
+        "max": 35.015,
+        "std": 2.9943,
+        "skew": 0.0272,
+        "linear_corr": -0.0083,
+        "quadratic_z2_corr": 0.0078
+      },
+      {
+        "feature": "consum_auxiliar_wh",
+        "label": "Auxiliary Energy",
+        "unit": "Wh",
+        "min": 37.3875,
+        "mean": 483.4301,
+        "median": 403.7673,
+        "max": 4323.798,
+        "std": 324.3709,
+        "skew": 2.385,
+        "linear_corr": -0.0056,
+        "quadratic_z2_corr": 0.0014
+      }
+    ],
+    "nonlinear_diagnostics": {
+      "log_vibration_skew_before": 2.6079,
+      "log_vibration_skew_after": 0.0094,
+      "log_vibration_corr_before": 0.2503,
+      "log_vibration_corr_after": 0.3148,
+      "tp_interaction_corr": 0.4327
+    },
+    "categorical_defect_rates": {
+      "material": {
+        "M1": {
+          "count": 3301,
+          "defect_rate": 0.4056
+        },
+        "M2": {
+          "count": 3331,
+          "defect_rate": 0.4899
+        },
+        "M3": {
+          "count": 3289,
+          "defect_rate": 0.5807
+        },
+        "MISSING": {
+          "count": 79,
+          "defect_rate": 0.3797
+        }
+      },
+      "linie_productie": {
+        "L1": {
+          "count": 2524,
+          "defect_rate": 0.5079
+        },
+        "L2": {
+          "count": 2456,
+          "defect_rate": 0.4959
+        },
+        "L3": {
+          "count": 2518,
+          "defect_rate": 0.4774
+        },
+        "L4": {
+          "count": 2502,
+          "defect_rate": 0.4832
+        }
+      }
+    },
+    "id_check": {
+      "train_min": 100001,
+      "train_max": 114000,
+      "test_min": 100003,
+      "test_max": 113999,
+      "overlap": 0,
+      "corr_with_target": -0.0028
+    }
+  },
+  "probe_val_acc": 0.934,
+  "permutation_importance": [
+    {
+      "feature": "temperatura_c",
+      "label": "Process Temperature",
+      "importance_mean": 0.1897,
+      "importance_std": 0.00725,
+      "selected": true
+    },
+    {
+      "feature": "presiune_kpa",
+      "label": "Chamber Pressure",
+      "importance_mean": 0.18075,
+      "importance_std": 0.005909,
+      "selected": true
+    },
+    {
+      "feature": "vibratii_mm_s",
+      "label": "Spindle Vibration",
+      "importance_mean": 0.14605,
+      "importance_std": 0.004835,
+      "selected": true
+    },
+    {
+      "feature": "viteza_rpm",
+      "label": "Spindle Speed",
+      "importance_mean": 0.1443,
+      "importance_std": 0.007636,
+      "selected": true
+    },
+    {
+      "feature": "umiditate_pct",
+      "label": "Relative Humidity",
+      "importance_mean": 0.10495,
+      "importance_std": 0.004239,
+      "selected": true
+    },
+    {
+      "feature": "durata_ciclu_s",
+      "label": "Cycle Duration",
+      "importance_mean": 0.0657,
+      "importance_std": 0.003558,
+      "selected": true
+    },
+    {
+      "feature": "material",
+      "label": "Material Grade",
+      "importance_mean": 0.04605,
+      "importance_std": 0.006374,
+      "selected": true
+    },
+    {
+      "feature": "curent_motor_a",
+      "label": "Motor Current",
+      "importance_mean": 0.00105,
+      "importance_std": 0.003213,
+      "selected": false
+    },
+    {
+      "feature": "linie_productie",
+      "label": "Production Line",
+      "importance_mean": 0.00095,
+      "importance_std": 0.001507,
+      "selected": false
+    },
+    {
+      "feature": "consum_auxiliar_wh",
+      "label": "Auxiliary Energy",
+      "importance_mean": -0.00035,
+      "importance_std": 0.002637,
+      "selected": false
+    },
+    {
+      "feature": "temperatura_ambientala_c",
+      "label": "Ambient Temperature",
+      "importance_mean": -0.0015,
+      "importance_std": 0.003066,
+      "selected": false
+    },
+    {
+      "feature": "uzura_scula_um",
+      "label": "Tool Wear",
+      "importance_mean": -0.00365,
+      "importance_std": 0.002873,
+      "selected": false
+    }
+  ],
+  "benchmark": [
+    {
+      "model": "Spline-GAM + Interaction + LogReg",
+      "feature_set": "Top 7",
+      "train_acc": 0.962675,
+      "cv_acc": 0.9615,
+      "cv_std": 0.001265,
+      "cv_var": 2e-06,
+      "gap": 0.001175,
+      "cv_f1": 0.960732,
+      "cv_auc": 0.993519
+    },
+    {
+      "model": "SVC (RBF, C=20, gamma=0.05)",
+      "feature_set": "Top 7",
+      "train_acc": 0.9651,
+      "cv_acc": 0.9551,
+      "cv_std": 0.002973,
+      "cv_var": 9e-06,
+      "gap": 0.01,
+      "cv_f1": 0.954146,
+      "cv_auc": 0.99211
+    },
+    {
+      "model": "MLP (64,32 tanh, alpha=0.5)",
+      "feature_set": "Top 7",
+      "train_acc": 0.9599,
+      "cv_acc": 0.9547,
+      "cv_std": 0.00103,
+      "cv_var": 1e-06,
+      "gap": 0.0052,
+      "cv_f1": 0.953709,
+      "cv_auc": 0.991956
+    },
+    {
+      "model": "Poly (deg=2) + LogReg",
+      "feature_set": "12 all",
+      "train_acc": 0.933525,
+      "cv_acc": 0.9235,
+      "cv_std": 0.003194,
+      "cv_var": 1e-05,
+      "gap": 0.010025,
+      "cv_f1": 0.921906,
+      "cv_auc": 0.977696
+    },
+    {
+      "model": "HistGradientBoosting",
+      "feature_set": "12 all",
+      "train_acc": 0.988575,
+      "cv_acc": 0.9211,
+      "cv_std": 0.004398,
+      "cv_var": 1.9e-05,
+      "gap": 0.067475,
+      "cv_f1": 0.919933,
+      "cv_auc": 0.979463
+    },
+    {
+      "model": "RandomForest (200 trees)",
+      "feature_set": "12 all",
+      "train_acc": 1.0,
+      "cv_acc": 0.8657,
+      "cv_std": 0.004802,
+      "cv_var": 2.3e-05,
+      "gap": 0.1343,
+      "cv_f1": 0.863921,
+      "cv_auc": 0.947291
+    },
+    {
+      "model": "DecisionTree (max_depth=8)",
+      "feature_set": "12 all",
+      "train_acc": 0.85805,
+      "cv_acc": 0.7865,
+      "cv_std": 0.013293,
+      "cv_var": 0.000177,
+      "gap": 0.07155,
+      "cv_f1": 0.778018,
+      "cv_auc": 0.845345
+    },
+    {
+      "model": "GaussianNB",
+      "feature_set": "12 all",
+      "train_acc": 0.785675,
+      "cv_acc": 0.7854,
+      "cv_std": 0.005722,
+      "cv_var": 3.3e-05,
+      "gap": 0.000275,
+      "cv_f1": 0.780856,
+      "cv_auc": 0.861026
+    },
+    {
+      "model": "LogisticRegression (Baseline)",
+      "feature_set": "12 all",
+      "train_acc": 0.7456,
+      "cv_acc": 0.7443,
+      "cv_std": 0.006321,
+      "cv_var": 4e-05,
+      "gap": 0.0013,
+      "cv_f1": 0.739637,
+      "cv_auc": 0.814534
+    }
+  ],
+  "hyperparameter_top10": [
+    {
+      "n_knots_vib": 12,
+      "C": 50.0,
+      "train_acc": 0.963425,
+      "cv_acc": 0.9616,
+      "cv_std": 0.001772,
+      "cv_var": 3e-06,
+      "gap": 0.001825
+    },
+    {
+      "n_knots_vib": 9,
+      "C": 20.0,
+      "train_acc": 0.962675,
+      "cv_acc": 0.9615,
+      "cv_std": 0.001265,
+      "cv_var": 2e-06,
+      "gap": 0.001175
+    },
+    {
+      "n_knots_vib": 12,
+      "C": 20.0,
+      "train_acc": 0.963,
+      "cv_acc": 0.9614,
+      "cv_std": 0.00102,
+      "cv_var": 1e-06,
+      "gap": 0.0016
+    },
+    {
+      "n_knots_vib": 9,
+      "C": 50.0,
+      "train_acc": 0.96335,
+      "cv_acc": 0.9614,
+      "cv_std": 0.001685,
+      "cv_var": 3e-06,
+      "gap": 0.00195
+    },
+    {
+      "n_knots_vib": 5,
+      "C": 50.0,
+      "train_acc": 0.962075,
+      "cv_acc": 0.9613,
+      "cv_std": 0.001077,
+      "cv_var": 1e-06,
+      "gap": 0.000775
+    },
+    {
+      "n_knots_vib": 7,
+      "C": 20.0,
+      "train_acc": 0.962675,
+      "cv_acc": 0.9613,
+      "cv_std": 0.001122,
+      "cv_var": 1e-06,
+      "gap": 0.001375
+    },
+    {
+      "n_knots_vib": 7,
+      "C": 50.0,
+      "train_acc": 0.9631,
+      "cv_acc": 0.9613,
+      "cv_std": 0.002015,
+      "cv_var": 4e-06,
+      "gap": 0.0018
+    },
+    {
+      "n_knots_vib": 12,
+      "C": 10.0,
+      "train_acc": 0.961925,
+      "cv_acc": 0.9611,
+      "cv_std": 0.001393,
+      "cv_var": 2e-06,
+      "gap": 0.000825
+    },
+    {
+      "n_knots_vib": 5,
+      "C": 20.0,
+      "train_acc": 0.961925,
+      "cv_acc": 0.961,
+      "cv_std": 0.00114,
+      "cv_var": 1e-06,
+      "gap": 0.000925
+    },
+    {
+      "n_knots_vib": 5,
+      "C": 10.0,
+      "train_acc": 0.961225,
+      "cv_acc": 0.961,
+      "cv_std": 0.001924,
+      "cv_var": 4e-06,
+      "gap": 0.000225
+    }
+  ],
+  "evaluation": {
+    "cv5_train_acc": 0.962675,
+    "cv5_val_acc": 0.9615,
+    "cv5_val_std": 0.001265,
+    "cv5_val_var": 1.6e-06,
+    "cv5_fold_scores": [
+      0.96,
+      0.9625,
+      0.963,
+      0.96,
+      0.962
+    ],
+    "cv5_gap": 0.001175,
+    "cv10_val_acc": 0.9617,
+    "cv10_val_std": 0.00283,
+    "cv10_val_var": 8.01e-06,
+    "full_train_acc": 0.9627,
+    "oof_accuracy": 0.9615,
+    "oof_f1": 0.960734,
+    "oof_roc_auc": 0.993496,
+    "oof_brier": 0.028808,
+    "confusion_matrix": [
+      [
+        4905,
+        184
+      ],
+      [
+        201,
+        4710
+      ]
+    ],
+    "tn": 4905,
+    "fp": 184,
+    "fn": 201,
+    "tp": 4710,
+    "spec_parity_max_diff": 2.275957200481571e-15
+  },
+  "test_prediction_distribution": {
+    "total": 4000,
+    "pass_count": 2047,
+    "defect_count": 1953,
+    "defect_rate_pct": 48.83
+  }
+}

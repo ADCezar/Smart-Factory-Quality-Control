@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Factory Quality Control — Interpretable Spline-GAM Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path d="M7 15c2-5 4-5 5-1s3 4 5-3" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Smart Factory Quality Control</h1>
+          <p class="subtitle">36-parameter Spline-GAM + Temperature × Pressure Interaction · Zero-backend browser inference</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="hdr-metrics-badge" class="status-badge mono">
+          <span class="status-dot"></span>
+          <span>5F CV 96.15% · AUC 0.9935</span>
+        </span>
+        <button type="button" id="btn-theme" class="icon-btn" title="Toggle Dark / Light theme" aria-label="Toggle theme">
+          <svg id="icon-theme" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+        <a class="repo-link" href="https://github.com/ADCezar/Smart-Factory-Quality-Control" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="simulator-grid" aria-label="Interactive Spline-GAM Telemetry Simulator">
+        <!-- Left Panel: Sensor Telemetry Controls -->
+        <section class="panel controls-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Sensor Telemetry</h2>
+              <p class="panel-desc">Adjust operating conditions or simulate missing sensor channels (median/mode fallback).</p>
+            </div>
+            <button type="button" id="btn-reset" class="ghost-btn">Reset nominal</button>
+          </div>
+
+          <div class="preset-section">
+            <span class="micro-label">Operating scenarios</span>
+            <div id="preset-row" class="preset-row"></div>
+            <p id="preset-desc" class="preset-desc"></p>
+          </div>
+
+          <div id="slider-list" class="slider-list"></div>
+
+          <div class="material-row">
+            <div class="material-head">
+              <span class="sensor-name">Material Grade</span>
+              <span id="material-val-readout" class="mono muted-val">M1</span>
+            </div>
+            <div id="material-seg" class="segmented" role="radiogroup" aria-label="Material Grade">
+              <button type="button" class="seg-btn active" data-mat="M1">M1</button>
+              <button type="button" class="seg-btn" data-mat="M2">M2</button>
+              <button type="button" class="seg-btn" data-mat="M3">M3</button>
+              <button type="button" class="seg-btn" data-mat="">Missing (mode)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Panel: Live Verdict, Attributions & 2D Boundary Surface -->
+        <section class="panel inference-panel">
+          <div class="verdict-card">
+            <div class="verdict-top">
+              <div>
+                <span class="micro-label">Calibrated defect probability</span>
+                <div class="prob-line">
+                  <span id="prob-value" class="prob-number mono">0.0%</span>
+                  <span id="verdict-pill" class="verdict-pill pass">PASS (0)</span>
+                </div>
+              </div>
+              <div class="logit-box">
+                <span class="micro-label">Additive log-odds</span>
+                <div class="mono logit-readout">
+                  <span id="logit-value">0.000</span>
+                  <span class="logit-sub">base <span id="base-logit-value">+0.000</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="prob-meter" aria-label="Defect probability meter with 50% decision threshold">
+              <div id="prob-bar-fill" class="prob-bar-fill"></div>
+              <div class="prob-threshold" title="Decision boundary P = 0.50"></div>
+            </div>
+            <div class="meter-scale mono">
+              <span>0% Pass</span>
+              <span>50% Threshold</span>
+              <span>100% Defect</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="subpanel">
+            <div class="subpanel-head">
+              <h3>Per-Sensor Log-Odds Attribution</h3>
+              <span class="mono micro-note">logit = base + sum(delta_k)</span>
+            </div>
+            <p class="subpanel-sub">Exact decomposition vs. training-set average. Positive values increase defect odds.</p>
+            <div id="attr-list" class="attr-list"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="subpanel">
+            <div class="subpanel-head">
+              <h3>Temperature × Pressure Decision Surface</h3>
+              <span id="surface-coords" class="mono micro-note">179.5 °C · 4000 kPa</span>
+            </div>
+            <p class="subpanel-sub">Live 48×48 grid holding active Vibration, Humidity, Speed, Cycle & Material fixed. Click canvas to sample.</p>
+            <div class="canvas-wrap">
+              <canvas id="tp-canvas" width="520" height="280" aria-label="2D Temperature vs Pressure probability contour canvas"></canvas>
+              <div class="canvas-legend mono">
+                <span class="leg-item"><span class="swatch pass"></span>Low risk</span>
+                <span class="leg-item"><span class="swatch boundary"></span>P = 0.50 boundary</span>
+                <span class="leg-item"><span class="swatch defect"></span>High risk</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Engineering Summary Cards -->
+      <section class="summary-strip" aria-label="Key Validation Metrics">
+        <div class="metric-card">
+          <span class="micro-label">5-Fold CV Accuracy</span>
+          <strong id="kpi-cv5" class="mono">96.15% ± 0.13%</strong>
+          <span class="metric-foot">Train-CV gap: <span id="kpi-gap" class="mono">+0.12%</span></span>
+        </div>
+        <div class="metric-card">
+          <span class="micro-label">OOF ROC-AUC</span>
+          <strong id="kpi-auc" class="mono">0.9935</strong>
+          <span class="metric-foot">10-Fold CV: <span id="kpi-cv10" class="mono">96.17%</span></span>
+        </div>
+        <div class="metric-card">
+          <span class="micro-label">Brier Calibration</span>
+          <strong id="kpi-brier" class="mono">0.0288</strong>
+          <span class="metric-foot">OOF F1-Score: <span id="kpi-f1" class="mono">0.9607</span></span>
+        </div>
+        <div class="metric-card">
+          <span class="micro-label">Model Footprint</span>
+          <strong id="kpi-params" class="mono">36 parameters</strong>
+          <span class="metric-foot">Top 7 of 12 channels (5 noise pruned)</span>
+        </div>
+      </section>
+
+      <!-- 9-Model Benchmark Table -->
+      <section class="panel table-panel" aria-label="5-Fold Stratified Cross-Validation Benchmark">
+        <div class="panel-head">
+          <div>
+            <h2>Model Benchmark (5-Fold Stratified CV)</h2>
+            <p class="panel-desc">Comparing linear, naive Bayes, tree ensembles, polynomial baseline, RBF-SVM, neural net, and Spline-GAM.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Features</th>
+                <th>Train Acc</th>
+                <th>5-Fold CV Acc ± Std</th>
+                <th>Gap</th>
+                <th>OOF F1</th>
+                <th>ROC-AUC</th>
+              </tr>
+            </thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Diagnostic Plot Gallery -->
+      <section class="panel gallery-panel" aria-label="Diagnostic Visualizations">
+        <div class="panel-head">
+          <div>
+            <h2>Diagnostic Analysis</h2>
+            <p class="panel-desc">Generated directly from leak-free scikit-learn pipelines and 5-fold out-of-fold predictions.</p>
+          </div>
+        </div>
+        <div class="gallery-grid">
+          <figure class="fig-card">
+            <img src="figures/eda_nonlinear_patterns.png" alt="Nonlinear sensor patterns: Temperature x Pressure, U-shaped Humidity, log Vibration" loading="lazy" />
+            <figcaption><strong>1. Nonlinear Process Physics</strong> — Temperature and pressure interact multiplicatively (r = +0.433), humidity follows a U-shaped curve centered at 50%, and log(vibration) reveals a steep defect threshold.</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="figures/feature_permutation_importance.png" alt="Permutation Feature Importance separating Top 7 sensors from 5 noise channels" loading="lazy" />
+            <figcaption><strong>2. Signal vs. Noise Separation</strong> — Permutation importance isolates 7 physical signal features (+4.6 pp to +19.0 pp drop) and prunes 5 uninformative telemetry channels near 0 pp.</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="figures/model_benchmark_cv.png" alt="9-model 5-Fold Stratified CV benchmark chart" loading="lazy" />
+            <figcaption><strong>3. Compactness Beats Brute Complexity</strong> — Modeling the exact smooth spline + interaction manifolds beats Random Forest (+9.6 pp), HistGradientBoosting (+4.0 pp), MLP, and RBF-SVC.</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="figures/evaluation_diagnostics.png" alt="Confusion matrix, ROC curve, and probability calibration curve" loading="lazy" />
+            <figcaption><strong>4. Well-Calibrated Out-of-Fold Errors</strong> — Balanced precision/recall (184 FP, 201 FN out of 10,000), 0.9935 ROC-AUC, and tight calibration alignment (Brier = 0.0288).</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>MIT License · Built with scikit-learn, cubic B-splines &amp; vanilla Canvas/JS</span>
+      <span id="parity-badge" class="mono">Parity verified vs. scikit-learn</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+{
+  "model_name": "Spline-GAM + T\u00d7P Interaction + LogisticRegression",
+  "n_parameters": 36,
+  "intercept": 7.1432026762108904,
+  "base_logit": 0.08702262588655874,
+  "term_means": {
+    "vibratii_mm_s": 1.061034592016267,
+    "tp_interaction": 0.1953921439762239,
+    "material": 1.9390332840845932,
+    "umiditate_pct": -13.054894134485028,
+    "viteza_rpm": 1.5027961145729951,
+    "durata_ciclu_s": 1.3004579495106172
+  },
+  "term_labels": {
+    "vibratii_mm_s": "Spindle Vibration (log-spline)",
+    "tp_interaction": "Temperature x Pressure (poly-2)",
+    "umiditate_pct": "Relative Humidity (spline)",
+    "viteza_rpm": "Spindle Speed (spline)",
+    "durata_ciclu_s": "Cycle Duration (spline)",
+    "material": "Material Grade (one-hot)"
+  },
+  "vibration": {
+    "feature": "vibratii_mm_s",
+    "median": 1.0043325669205336,
+    "log_mean": 0.007527956426027164,
+    "log_scale": 0.6448187241870288,
+    "degree": 3,
+    "knots": [
+      -6.107892721266682,
+      -5.179152222169588,
+      -4.250411723072493,
+      -3.321671223975399,
+      -2.3929307248783047,
+      -1.4641902257812105,
+      -0.5354497266841163,
+      0.39329077241297794,
+      1.3220312715100717,
+      2.2507717706071664,
+      3.179512269704261,
+      4.108252768801355,
+      5.036993267898449,
+      5.965733766995544,
+      6.894474266092638
+    ],
+    "weights": [
+      0.5050567963171383,
+      6.141434417260711,
+      -1.7006480390362553,
+      -6.960790470631859,
+      -4.143926504455408,
+      5.182518805004234,
+      9.078269346692153,
+      5.212510252972084,
+      -6.063564205832418,
+      -1.349337186952251
+    ]
+  },
+  "tp_interaction": {
+    "features": [
+      "temperatura_c",
+      "presiune_kpa"
+    ],
+    "medians": [
+      179.47889051630932,
+      3998.3548834284898
+    ],
+    "means": [
+      179.67712989145153,
+      3996.490921208411
+    ],
+    "scales": [
+      12.100354215061424,
+      646.8643019009558
+    ],
+    "feature_order": [
+      "z0",
+      "z1",
+      "z0^2",
+      "z0 z1",
+      "z1^2"
+    ],
+    "weights": [
+      0.0010423008890064827,
+      -0.2872346934620577,
+      0.0985797109014129,
+      8.138507853505216,
+      -0.02914314739619326
+    ]
+  },
+  "numeric_splines": [
+    {
+      "feature": "umiditate_pct",
+      "median": 50.00445603583674,
+      "mean": 50.01782617529952,
+      "scale": 8.999137582932093,
+      "degree": 3,
+      "knots": [
+        -8.918560481604692,
+        -7.100018291680183,
+        -5.281476101755673,
+        -3.4629339118311635,
+        -1.6443917219066542,
+        0.17415046801785516,
+        1.992692657942365,
+        3.811234847866874,
+        5.629777037791383,
+        7.448319227715892,
+        9.266861417640401
+      ],
+      "weights": [
+        0.9722537229048681,
+        20.81555302986966,
+        -10.085421766319357,
+        -21.164359471963063,
+        -4.351958769585752,
+        19.26254058118319
+      ]
+    },
+    {
+      "feature": "viteza_rpm",
+      "median": 1501.8231949509577,
+      "mean": 1499.4481870910627,
+      "scale": 223.7322275866422,
+      "degree": 3,
+      "knots": [
+        -9.09031043476197,
+        -7.28516436811971,
+        -5.48001830147745,
+        -3.6748722348351914,
+        -1.8697261681929322,
+        -0.06458010155067306,
+        1.740565965091586,
+        3.5457120317338453,
+        5.350858098376104,
+        7.156004165018364,
+        8.961150231660623
+      ],
+      "weights": [
+        -1.0014204496875643,
+        -17.66566886541587,
+        -7.164563860627345,
+        1.1045480544353308,
+        9.772576033551132,
+        19.707658575481812
+      ]
+    },
+    {
+      "feature": "durata_ciclu_s",
+      "median": 74.9491740814742,
+      "mean": 75.03682180174694,
+      "scale": 9.969514046515654,
+      "degree": 3,
+      "knots": [
+        -9.772310864825801,
+        -7.7818714617405345,
+        -5.791432058655268,
+        -3.8009926555700013,
+        -1.8105532524847345,
+        0.17988615060053226,
+        2.170325553685799,
+        4.160764956771065,
+        6.151204359856331,
+        8.141643762941598,
+        10.132083166026863
+      ],
+      "weights": [
+        -0.2838116551906082,
+        -9.671121002954223,
+        -2.9812261863487666,
+        1.4602715692740866,
+        7.458383586071937,
+        9.560786547412327
+      ]
+    }
+  ],
+  "material": {
+    "feature": "material",
+    "mode": "M2",
+    "categories": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "weights": [
+      -0.5892183960321246,
+      1.8511069539920841,
+      4.567670432664934
+    ]
+  },
+  "sliders": [
+    {
+      "key": "vibratii_mm_s",
+      "label": "Spindle Vibration",
+      "short": "Vibration",
+      "unit": "mm/s",
+      "min": 0.23,
+      "max": 4.47,
+      "data_min": 0.12,
+      "data_max": 14.25,
+      "p05": 0.35,
+      "median": 1.0,
+      "p95": 2.96,
+      "step": 0.01,
+      "decimals": 2
+    },
+    {
+      "key": "temperatura_c",
+      "label": "Process Temperature",
+      "short": "Temperature",
+      "unit": "\u00b0C",
+      "min": 152.3,
+      "max": 207.5,
+      "data_min": 135.93,
+      "data_max": 230.46,
+      "p05": 159.9,
+      "median": 179.5,
+      "p95": 199.5,
+      "step": 0.1,
+      "decimals": 1
+    },
+    {
+      "key": "presiune_kpa",
+      "label": "Chamber Pressure",
+      "short": "Pressure",
+      "unit": "kPa",
+      "min": 2484.0,
+      "max": 5556.0,
+      "data_min": 1369.86,
+      "data_max": 6437.65,
+      "p05": 2938.0,
+      "median": 3998.0,
+      "p95": 5064.0,
+      "step": 1.0,
+      "decimals": 0
+    },
+    {
+      "key": "umiditate_pct",
+      "label": "Relative Humidity",
+      "short": "Humidity",
+      "unit": "%",
+      "min": 28.3,
+      "max": 70.9,
+      "data_min": 18.85,
+      "data_max": 84.32,
+      "p05": 35.2,
+      "median": 50.0,
+      "p95": 64.7,
+      "step": 0.1,
+      "decimals": 1
+    },
+    {
+      "key": "viteza_rpm",
+      "label": "Spindle Speed",
+      "short": "Spindle Speed",
+      "unit": "RPM",
+      "min": 984.0,
+      "max": 2026.0,
+      "data_min": 677.26,
+      "data_max": 2292.74,
+      "p05": 1133.0,
+      "median": 1502.0,
+      "p95": 1864.0,
+      "step": 1.0,
+      "decimals": 0
+    },
+    {
+      "key": "durata_ciclu_s",
+      "label": "Cycle Duration",
+      "short": "Cycle Time",
+      "unit": "s",
+      "min": 51.8,
+      "max": 98.3,
+      "data_min": 37.14,
+      "data_max": 116.52,
+      "p05": 58.5,
+      "median": 74.9,
+      "p95": 91.5,
+      "step": 0.1,
+      "decimals": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "nominal_pass",
+      "label": "Nominal Pass",
+      "description": "Balanced spindle vibration, median temperature/pressure, and optimal 50% humidity.",
+      "values": {
+        "vibratii_mm_s": 0.9,
+        "temperatura_c": 179.5,
+        "presiune_kpa": 4000.0,
+        "umiditate_pct": 50.0,
+        "viteza_rpm": 1500.0,
+        "durata_ciclu_s": 75.0,
+        "material": "M1"
+      },
+      "expected_prob": 0.0004476612927627216,
+      "expected_prediction": 0
+    },
+    {
+      "id": "dry_humidity_stress",
+      "label": "Dry Humidity Border",
+      "description": "Low relative humidity (37.5%) approaching the U-shaped dry-air fault boundary.",
+      "values": {
+        "vibratii_mm_s": 0.75,
+        "temperatura_c": 179.5,
+        "presiune_kpa": 4000.0,
+        "umiditate_pct": 37.5,
+        "viteza_rpm": 1500.0,
+        "durata_ciclu_s": 75.0,
+        "material": "M2"
+      },
+      "expected_prob": 0.4211905385052002,
+      "expected_prediction": 0
+    },
+    {
+      "id": "thermal_pressure_drift",
+      "label": "Thermal-Pressure Drift",
+      "description": "Elevated process temperature combined with high chamber pressure interaction.",
+      "values": {
+        "vibratii_mm_s": 0.95,
+        "temperatura_c": 191.8,
+        "presiune_kpa": 4600.0,
+        "umiditate_pct": 50.0,
+        "viteza_rpm": 1530.0,
+        "durata_ciclu_s": 76.0,
+        "material": "M1"
+      },
+      "expected_prob": 0.7851445887655496,
+      "expected_prediction": 1
+    },
+    {
+      "id": "high_vibration_fault",
+      "label": "High Vibration Fault",
+      "description": "High spindle vibration (1.38 mm/s) with upper humidity drift on Material M3.",
+      "values": {
+        "vibratii_mm_s": 1.38,
+        "temperatura_c": 181.0,
+        "presiune_kpa": 4050.0,
+        "umiditate_pct": 54.0,
+        "viteza_rpm": 1520.0,
+        "durata_ciclu_s": 76.0,
+        "material": "M3"
+      },
+      "expected_prob": 0.9865117347679029,
+      "expected_prediction": 1
+    }
+  ],
+  "summary": {
+    "cv5_train_acc": 0.962675,
+    "cv5_val_acc": 0.9615,
+    "cv5_val_std": 0.001265,
+    "cv5_val_var": 1.6e-06,
+    "cv5_fold_scores": [
+      0.96,
+      0.9625,
+      0.963,
+      0.96,
+      0.962
+    ],
+    "cv5_gap": 0.001175,
+    "cv10_val_acc": 0.9617,
+    "cv10_val_std": 0.00283,
+    "cv10_val_var": 8.01e-06,
+    "full_train_acc": 0.9627,
+    "oof_accuracy": 0.9615,
+    "oof_f1": 0.960734,
+    "oof_roc_auc": 0.993496,
+    "oof_brier": 0.028808,
+    "confusion_matrix": [
+      [
+        4905,
+        184
+      ],
+      [
+        201,
+        4710
+      ]
+    ],
+    "tn": 4905,
+    "fp": 184,
+    "fn": 201,
+    "tp": 4710,
+    "spec_parity_max_diff": 2.275957200481571e-15
+  },
+  "benchmark": [
+    {
+      "model": "Spline-GAM + Interaction + LogReg",
+      "feature_set": "Top 7",
+      "train_acc": 0.962675,
+      "cv_acc": 0.9615,
+      "cv_std": 0.001265,
+      "cv_var": 2e-06,
+      "gap": 0.001175,
+      "cv_f1": 0.960732,
+      "cv_auc": 0.993519
+    },
+    {
+      "model": "SVC (RBF, C=20, gamma=0.05)",
+      "feature_set": "Top 7",
+      "train_acc": 0.9651,
+      "cv_acc": 0.9551,
+      "cv_std": 0.002973,
+      "cv_var": 9e-06,
+      "gap": 0.01,
+      "cv_f1": 0.954146,
+      "cv_auc": 0.99211
+    },
+    {
+      "model": "MLP (64,32 tanh, alpha=0.5)",
+      "feature_set": "Top 7",
+      "train_acc": 0.9599,
+      "cv_acc": 0.9547,
+      "cv_std": 0.00103,
+      "cv_var": 1e-06,
+      "gap": 0.0052,
+      "cv_f1": 0.953709,
+      "cv_auc": 0.991956
+    },
+    {
+      "model": "Poly (deg=2) + LogReg",
+      "feature_set": "12 all",
+      "train_acc": 0.933525,
+      "cv_acc": 0.9235,
+      "cv_std": 0.003194,
+      "cv_var": 1e-05,
+      "gap": 0.010025,
+      "cv_f1": 0.921906,
+      "cv_auc": 0.977696
+    },
+    {
+      "model": "HistGradientBoosting",
+      "feature_set": "12 all",
+      "train_acc": 0.988575,
+      "cv_acc": 0.9211,
+      "cv_std": 0.004398,
+      "cv_var": 1.9e-05,
+      "gap": 0.067475,
+      "cv_f1": 0.919933,
+      "cv_auc": 0.979463
+    },
+    {
+      "model": "RandomForest (200 trees)",
+      "feature_set": "12 all",
+      "train_acc": 1.0,
+      "cv_acc": 0.8657,
+      "cv_std": 0.004802,
+      "cv_var": 2.3e-05,
+      "gap": 0.1343,
+      "cv_f1": 0.863921,
+      "cv_auc": 0.947291
+    },
+    {
+      "model": "DecisionTree (max_depth=8)",
+      "feature_set": "12 all",
+      "train_acc": 0.85805,
+      "cv_acc": 0.7865,
+      "cv_std": 0.013293,
+      "cv_var": 0.000177,
+      "gap": 0.07155,
+      "cv_f1": 0.778018,
+      "cv_auc": 0.845345
+    },
+    {
+      "model": "GaussianNB",
+      "feature_set": "12 all",
+      "train_acc": 0.785675,
+      "cv_acc": 0.7854,
+      "cv_std": 0.005722,
+      "cv_var": 3.3e-05,
+      "gap": 0.000275,
+      "cv_f1": 0.780856,
+      "cv_auc": 0.861026
+    },
+    {
+      "model": "LogisticRegression (Baseline)",
+      "feature_set": "12 all",
+      "train_acc": 0.7456,
+      "cv_acc": 0.7443,
+      "cv_std": 0.006321,
+      "cv_var": 4e-05,
+      "gap": 0.0013,
+      "cv_f1": 0.739637,
+      "cv_auc": 0.814534
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "temperatura_c",
+      "label": "Process Temperature",
+      "importance_mean": 0.1897,
+      "importance_std": 0.00725,
+      "selected": true
+    },
+    {
+      "feature": "presiune_kpa",
+      "label": "Chamber Pressure",
+      "importance_mean": 0.18075,
+      "importance_std": 0.005909,
+      "selected": true
+    },
+    {
+      "feature": "vibratii_mm_s",
+      "label": "Spindle Vibration",
+      "importance_mean": 0.14605,
+      "importance_std": 0.004835,
+      "selected": true
+    },
+    {
+      "feature": "viteza_rpm",
+      "label": "Spindle Speed",
+      "importance_mean": 0.1443,
+      "importance_std": 0.007636,
+      "selected": true
+    },
+    {
+      "feature": "umiditate_pct",
+      "label": "Relative Humidity",
+      "importance_mean": 0.10495,
+      "importance_std": 0.004239,
+      "selected": true
+    },
+    {
+      "feature": "durata_ciclu_s",
+      "label": "Cycle Duration",
+      "importance_mean": 0.0657,
+      "importance_std": 0.003558,
+      "selected": true
+    },
+    {
+      "feature": "material",
+      "label": "Material Grade",
+      "importance_mean": 0.04605,
+      "importance_std": 0.006374,
+      "selected": true
+    },
+    {
+      "feature": "curent_motor_a",
+      "label": "Motor Current",
+      "importance_mean": 0.00105,
+      "importance_std": 0.003213,
+      "selected": false
+    },
+    {
+      "feature": "linie_productie",
+      "label": "Production Line",
+      "importance_mean": 0.00095,
+      "importance_std": 0.001507,
+      "selected": false
+    },
+    {
+      "feature": "consum_auxiliar_wh",
+      "label": "Auxiliary Energy",
+      "importance_mean": -0.00035,
+      "importance_std": 0.002637,
+      "selected": false
+    },
+    {
+      "feature": "temperatura_ambientala_c",
+      "label": "Ambient Temperature",
+      "importance_mean": -0.0015,
+      "importance_std": 0.003066,
+      "selected": false
+    },
+    {
+      "feature": "uzura_scula_um",
+      "label": "Tool Wear",
+      "importance_mean": -0.00365,
+      "importance_std": 0.002873,
+      "selected": false
+    }
+  ]
+}
