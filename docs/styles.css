@@ -9,7 +9,7 @@ html[data-theme="dark"] {
   --border-strong: rgba(255, 255, 255, 0.14);
   --text: #EDEDEF;
   --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
+  --text-muted: #9898A2;
   --cta-bg: #F4F4F5;
   --cta-text: #111113;
   --sage: #34D399;
@@ -30,13 +30,13 @@ html[data-theme="light"] {
   --border-strong: rgba(24, 24, 27, 0.20);
   --text: #18181B;
   --text-secondary: #52525B;
-  --text-muted: #71717A;
+  --text-muted: #595962;
   --cta-bg: #18181B;
   --cta-text: #FAFAFA;
-  --sage: #059669;
-  --sage-soft: rgba(5, 150, 105, 0.12);
-  --coral: #DC2626;
-  --coral-soft: rgba(220, 38, 38, 0.11);
+  --sage: #046C4E;
+  --sage-soft: rgba(4, 108, 78, 0.12);
+  --coral: #B91C1C;
+  --coral-soft: rgba(185, 28, 28, 0.10);
 }
 
 html.no-theme-transition *,
@@ -67,6 +67,32 @@ body {
 .mono {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:where(button, a, input, #tp-canvas):focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+.load-error {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--coral-soft);
+  border: 1px solid var(--coral);
+  color: var(--text);
+  font-size: 13px;
 }
 
 .app-shell {
@@ -260,6 +286,7 @@ body {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 7px;
+  min-height: 36px;
 }
 
 .preset-btn {
@@ -298,6 +325,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-height: 446px;
 }
 
 .slider-item {
@@ -545,6 +573,7 @@ input[type="range"].sensor-range {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-height: 152px;
 }
 
 .attr-row {
@@ -617,6 +646,7 @@ input[type="range"].sensor-range {
   border-radius: 9px;
   border: 1px solid var(--divider);
   cursor: crosshair;
+  touch-action: none;
   background: var(--surface-alt);
 }
 
@@ -676,6 +706,7 @@ input[type="range"].sensor-range {
 /* Benchmark Table */
 .table-wrap {
   overflow-x: auto;
+  min-height: 360px;
 }
 
 .bench-table {

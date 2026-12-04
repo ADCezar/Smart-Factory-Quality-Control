@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -171,6 +172,77 @@ class SmartFactoryPipelineTests(unittest.TestCase):
         self.assertGreaterEqual(data["probability"], 0.0)
         self.assertLessEqual(data["probability"], 1.0)
         self.assertEqual(len(data["contributions"]), 6)
+
+    def test_non_positive_vibration_sanitization_parity(self):
+        pipe = joblib.load(ARTIFACTS_DIR / "spline_gam_model.joblib")
+        spec = json.loads((DOCS_DIR / "model_export.json").read_text(encoding="utf-8"))
+
+        for bad_vib in (0.0, -1.5, np.inf, -np.inf, np.nan):
+            row = {
+                "temperatura_c": 180.0,
+                "presiune_kpa": 4000.0,
+                "vibratii_mm_s": bad_vib,
+                "viteza_rpm": 1500.0,
+                "umiditate_pct": 50.0,
+                "durata_ciclu_s": 75.0,
+                "material": "M1",
+            }
+            sk_prob = float(pipe.predict_proba(pd.DataFrame([row])[SELECTED_FEATURES])[0, 1])
+            spec_prob = score_from_spec(spec, row)["probability"]
+            self.assertTrue(np.isfinite(sk_prob))
+            self.assertLess(abs(sk_prob - spec_prob), 1e-12)
+
+    def test_predict_cli_batch_contract_and_validation(self):
+        sample_in = pd.read_csv(DATA_DIR / "test.csv").head(5)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            in_csv = tmp / "batch_in.csv"
+            out_default = tmp / "out_default.csv"
+            out_proba = tmp / "out_proba.csv"
+            bad_csv = tmp / "bad_in.csv"
+
+            sample_in.to_csv(in_csv, index=False)
+            sample_in.drop(columns=["vibratii_mm_s"]).to_csv(bad_csv, index=False)
+
+            subprocess.run(
+                [sys.executable, "-m", "src.smart_factory.predict", "--input", str(in_csv), "--output", str(out_default)],
+                cwd=REPO_ROOT,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            df_default = pd.read_csv(out_default)
+            self.assertEqual(list(df_default.columns), ["id", "defect"])
+            self.assertEqual(len(df_default), 5)
+
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "src.smart_factory.predict",
+                    "--input",
+                    str(in_csv),
+                    "--output",
+                    str(out_proba),
+                    "--include-proba",
+                ],
+                cwd=REPO_ROOT,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            df_proba = pd.read_csv(out_proba)
+            self.assertEqual(list(df_proba.columns), ["id", "defect", "defect_probability"])
+            self.assertTrue(((df_proba["defect_probability"] >= 0.0) & (df_proba["defect_probability"] <= 1.0)).all())
+
+            bad_proc = subprocess.run(
+                [sys.executable, "-m", "src.smart_factory.predict", "--input", str(bad_csv), "--output", str(out_default)],
+                cwd=REPO_ROOT,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(bad_proc.returncode, 0)
+            self.assertIn("missing required columns", bad_proc.stderr)
 
 
 if __name__ == "__main__":

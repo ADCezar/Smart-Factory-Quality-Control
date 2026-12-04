@@ -162,8 +162,9 @@
       const top = document.createElement("div");
       top.className = "slider-top";
 
-      const title = document.createElement("span");
+      const title = document.createElement("label");
       title.className = "sensor-name";
+      title.htmlFor = `range-${sl.key}`;
       title.textContent = `${sl.label} (${sl.unit})`;
 
       const meta = document.createElement("div");
@@ -178,6 +179,7 @@
       const missCb = document.createElement("input");
       missCb.type = "checkbox";
       missCb.id = `miss-${sl.key}`;
+      missCb.setAttribute("aria-label", `Simulate missing ${sl.label}`);
       missCb.addEventListener("change", () => {
         state.missing[sl.key] = missCb.checked;
         activePresetId = "";
@@ -223,6 +225,7 @@
       btn.type = "button";
       btn.className = "preset-btn";
       btn.dataset.presetId = preset.id;
+      btn.setAttribute("aria-pressed", "false");
       btn.textContent = preset.label;
       btn.addEventListener("click", () => loadPreset(preset.id));
       row.appendChild(btn);
@@ -251,6 +254,10 @@
       if (range) {
         range.disabled = isMiss;
         range.value = String(val);
+        range.setAttribute(
+          "aria-valuetext",
+          isMiss ? `imputed ${sl.median.toFixed(sl.decimals)} ${sl.unit}` : `${val.toFixed(sl.decimals)} ${sl.unit}`
+        );
       }
       if (missCb) missCb.checked = isMiss;
       if (valEl) {
@@ -264,11 +271,15 @@
     document.getElementById("material-val-readout").textContent =
       matVal ? matVal : `imputed (${modelSpec.material.mode})`;
     document.querySelectorAll("#material-seg .seg-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.mat === matVal);
+      const isActive = b.dataset.mat === matVal;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-pressed", String(isActive));
     });
 
     document.querySelectorAll(".preset-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.presetId === activePresetId);
+      const isActive = b.dataset.presetId === activePresetId;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-pressed", String(isActive));
     });
     const activePreset = modelSpec.presets.find((p) => p.id === activePresetId);
     document.getElementById("preset-desc").textContent = activePreset
@@ -541,24 +552,39 @@
       syncControlsUI();
       renderPrediction();
     };
+    let activePointerId = null;
+    const endDrag = (ev) => {
+      if (!dragging) return;
+      dragging = false;
+      if (activePointerId !== null && canvas.hasPointerCapture?.(activePointerId)) {
+        canvas.releasePointerCapture(activePointerId);
+      }
+      activePointerId = null;
+    };
     canvas.addEventListener("pointerdown", (ev) => {
       dragging = true;
+      activePointerId = ev.pointerId;
+      canvas.setPointerCapture?.(ev.pointerId);
       updateFromCanvas(ev);
     });
-    window.addEventListener("pointermove", (ev) => {
+    canvas.addEventListener("pointermove", (ev) => {
       if (dragging) updateFromCanvas(ev);
     });
-    window.addEventListener("pointerup", () => {
-      dragging = false;
-    });
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
   }
 
   async function boot() {
-    let savedTheme = "dark";
-    try {
-      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-      if (stored === "light" || stored === "dark") savedTheme = stored;
-    } catch {}
+    let savedTheme = document.documentElement.getAttribute("data-theme");
+    if (savedTheme !== "light" && savedTheme !== "dark") {
+      try {
+        const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+        if (stored === "light" || stored === "dark") savedTheme = stored;
+      } catch {}
+    }
+    if (savedTheme !== "light" && savedTheme !== "dark") {
+      savedTheme = window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
     applyTheme(savedTheme);
 
     const resp = await fetch("model_export.json");
@@ -588,6 +614,11 @@
   }
 
   boot().catch((err) => {
+    const errBox = document.getElementById("load-error");
+    if (errBox) {
+      errBox.textContent = `Unable to initialize simulator (${err.message}). Serve docs/ over HTTP or verify model_export.json.`;
+      errBox.hidden = false;
+    }
     document.getElementById("parity-badge").textContent = `Load error: ${err.message}`;
   });
 })();

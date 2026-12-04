@@ -137,8 +137,8 @@ python -m src.smart_factory.predict \
 # Structured JSON output (supports omitted/missing sensor flags via pipeline imputation)
 python -m src.smart_factory.predict --temp 180.0 --pressure 4000 --rpm 1500 --humidity 50.0 --json
 
-# Batch CSV scoring
-python -m src.smart_factory.predict --input data/test.csv --output artifacts/test_predictions.csv
+# Batch CSV scoring (writes `id, defect`; add `--include-proba` for probabilities)
+python -m src.smart_factory.predict --input data/test.csv --output artifacts/batch_predictions.csv
 ```
 
 ### 4. Run Automated Tests

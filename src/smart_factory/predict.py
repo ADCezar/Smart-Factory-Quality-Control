@@ -2,41 +2,70 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import joblib
 import pandas as pd
 
-from .config import ARTIFACTS_DIR, SELECTED_FEATURES
+from .config import ARTIFACTS_DIR, DOCS_DIR, SELECTED_FEATURES
 from .features import score_from_spec
 
 
-def _load_artifacts():
+def _load_model():
     model_path = ARTIFACTS_DIR / "spline_gam_model.joblib"
-    spec_path = ARTIFACTS_DIR / "model_export.json"
-    if not model_path.exists() or not spec_path.exists():
+    if not model_path.exists():
         raise FileNotFoundError(
-            "Trained artifacts not found. Run `python -m src.smart_factory.train` first."
+            "Trained model artifact not found. Run `python -m src.smart_factory.train` first."
         )
-    pipe = joblib.load(model_path)
-    spec = json.loads(spec_path.read_text(encoding="utf-8"))
-    return pipe, spec
+    return joblib.load(model_path)
 
 
-def run_batch(input_csv: Path, output_csv: Path) -> None:
-    """Score a CSV dataset and write `id, defect, defect_probability` predictions."""
-    pipe, _ = _load_artifacts()
+def _load_spec() -> dict:
+    for spec_path in (ARTIFACTS_DIR / "model_export.json", DOCS_DIR / "model_export.json"):
+        if spec_path.exists():
+            return json.loads(spec_path.read_text(encoding="utf-8"))
+    raise FileNotFoundError(
+        "Model specification not found. Run `python -m src.smart_factory.train` first."
+    )
+
+
+def _format_id_series(df: pd.DataFrame) -> pd.Series | range:
+    if "id" not in df.columns:
+        return range(len(df))
+    ids = df["id"]
+    if ids.isna().any():
+        raise ValueError("Input CSV contains missing values in `id` column.")
+    if pd.api.types.is_integer_dtype(ids):
+        return ids.astype(int)
+    if pd.api.types.is_float_dtype(ids) and (ids % 1 == 0).all():
+        return ids.astype(int)
+    return ids
+
+
+def run_batch(input_csv: Path, output_csv: Path, include_proba: bool = False) -> None:
+    """Score a CSV dataset and write `id, defect` (plus optional `defect_probability`) predictions."""
+    if not input_csv.exists():
+        raise FileNotFoundError(f"Input CSV not found: {input_csv}")
     df = pd.read_csv(input_csv)
+    if df.empty:
+        raise ValueError(f"Input CSV is empty: {input_csv}")
+    missing_cols = [col for col in SELECTED_FEATURES if col not in df.columns]
+    if missing_cols:
+        raise ValueError(f"Input CSV is missing required columns: {', '.join(missing_cols)}")
+
+    pipe = _load_model()
     probs = pipe.predict_proba(df[SELECTED_FEATURES])[:, 1]
     preds = (probs >= 0.5).astype(int)
 
-    out = pd.DataFrame(
-        {
-            "id": df["id"].astype(int) if "id" in df.columns else range(len(df)),
-            "defect": preds,
-            "defect_probability": probs.round(6),
-        }
-    )
+    payload: dict = {
+        "id": _format_id_series(df),
+        "defect": preds,
+    }
+    if include_proba:
+        payload["defect_probability"] = probs.round(6)
+
+    out = pd.DataFrame(payload)
     output_csv.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(output_csv, index=False)
     print(f"Scored {len(out)} rows -> {output_csv} (predicted defect rate: {out['defect'].mean() * 100:.2f}%)")
@@ -44,7 +73,7 @@ def run_batch(input_csv: Path, output_csv: Path) -> None:
 
 def run_single(args: argparse.Namespace) -> None:
     """Evaluate a single part telemetry vector with zero-centered log-odds breakdown."""
-    _, spec = _load_artifacts()
+    spec = _load_spec()
     sample = {
         "temperatura_c": args.temp,
         "presiune_kpa": args.pressure,
@@ -54,6 +83,11 @@ def run_single(args: argparse.Namespace) -> None:
         "durata_ciclu_s": args.cycle,
         "material": args.material,
     }
+    if all(v is None for v in sample.values()):
+        print(
+            "Note: no sensor flags provided; evaluating baseline using training medians/mode.",
+            file=sys.stderr,
+        )
     res = score_from_spec(spec, sample)
     labels = spec.get("term_labels", {})
 
@@ -94,6 +128,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--cycle", type=float, default=None, help="Cycle duration (s)")
     parser.add_argument("--material", type=str, default=None, help="Material grade (M1, M2, M3)")
     parser.add_argument("--json", action="store_true", help="Output structured JSON for single-part mode")
+    parser.add_argument(
+        "--include-proba",
+        action="store_true",
+        help="Include calibrated defect_probability column in batch CSV output",
+    )
     return parser
 
 
@@ -102,7 +141,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.input:
         out_path = args.output or (ARTIFACTS_DIR / "predictions.csv")
-        run_batch(args.input, out_path)
+        run_batch(args.input, out_path, include_proba=args.include_proba)
     else:
         run_single(args)
 

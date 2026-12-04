@@ -27,6 +27,12 @@ from .config import (
 )
 
 
+def sanitize_positive(values: np.ndarray) -> np.ndarray:
+    """Replace non-positive or non-finite readings with NaN so median imputation applies."""
+    arr = np.asarray(values, dtype=float)
+    return np.where(np.isfinite(arr) & (arr > 0.0), arr, np.nan)
+
+
 def safe_log(values: np.ndarray) -> np.ndarray:
     """Apply natural logarithm cleanly to positive sensor readings."""
     return np.log(values)
@@ -45,6 +51,7 @@ def build_standard_preprocessor(
     transformers: list[tuple[str, Any, list[str]]] = []
     if sk_cols:
         steps: list[tuple[str, Any]] = [
+            ("pos", FunctionTransformer(sanitize_positive, feature_names_out="one-to-one")),
             ("imp", SimpleImputer(strategy="median")),
             ("log", FunctionTransformer(safe_log, feature_names_out="one-to-one")),
         ]
@@ -91,6 +98,7 @@ def build_spline_gam_pipeline(
     """Build the 36-parameter Spline-GAM + T×P interaction logistic classifier."""
     vib_pipe = Pipeline(
         [
+            ("pos", FunctionTransformer(sanitize_positive, feature_names_out="one-to-one")),
             ("imp", SimpleImputer(strategy="median")),
             ("log", FunctionTransformer(safe_log, feature_names_out="one-to-one")),
             ("sc", StandardScaler()),
